@@ -253,13 +253,13 @@ files = ["IosevkaNerdFontMono-Regular.ttf", "IosevkaNerdFontMono-Bold.ttf", "Ios
 
 [components.kitty.tool]
 name = "http:kitty"
-version = "0.49.1"
+version = "0.50.0"
 postinstall = 'sh "{assets}/tools/kitty-postinstall"'
 bin_path = "bin"
 strip_components = 0
 
 [components.kitty.tool.platforms]
-macos-arm64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.1/kitty-0.49.1.dmg", checksum = "sha256:d258b6dcab1866a9bc456c55b3754c6cdf6a7a6a93d038475275675bb9f2053a", format = "raw" }
-macos-x64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.1/kitty-0.49.1.dmg", checksum = "sha256:d258b6dcab1866a9bc456c55b3754c6cdf6a7a6a93d038475275675bb9f2053a", format = "raw" }
-linux-arm64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.1/kitty-0.49.1-arm64.txz", checksum = "sha256:828fcfe3e165c84d830f82545b6d568655b2620d77b7d5a4360e082bd9ba744b" }
-linux-x64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.49.1/kitty-0.49.1-x86_64.txz", checksum = "sha256:8cfd68ed484d9a32e4e389abffe1a0ec6e0fbd7be5c9ea1c4fa41b9ead4af791" }
+macos-arm64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.50.0/kitty-0.50.0.dmg", checksum = "sha256:cc01acf6db19a1730ef60b3e7cf0f6300feb51199bf17e9cff7ee12d28d74e0c", format = "raw" }
+macos-x64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.50.0/kitty-0.50.0.dmg", checksum = "sha256:cc01acf6db19a1730ef60b3e7cf0f6300feb51199bf17e9cff7ee12d28d74e0c", format = "raw" }
+linux-arm64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.50.0/kitty-0.50.0-arm64.txz", checksum = "sha256:3eb3257081ece4650dd112b2cf1bdbc0d1952d1a3f3934f22949e666e18451ee" }
+linux-x64 = { url = "https://github.com/kovidgoyal/kitty/releases/download/v0.50.0/kitty-0.50.0-x86_64.txz", checksum = "sha256:f04b11775574d6aabfb529b7e734cc0a7d7d12c7df9fb8ec1843e45420e514ee" }

@@ -61,3 +61,14 @@ if (( $+commands[yazi] )); then
   }
   alias r=yazi_cd
 fi
+
+gen_tag() {
+  local tag_status=0
+  (exec -a rg "$HOME/.local/bin/tag" "$@") || tag_status=$?
+  if [[ -r "${TAG_ALIAS_FILE:-/tmp/tag_aliases}" ]]; then
+    source "${TAG_ALIAS_FILE:-/tmp/tag_aliases}"
+  fi
+  return "$tag_status"
+}
+
+alias rg=gen_tag

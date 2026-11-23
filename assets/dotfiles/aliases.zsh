@@ -47,6 +47,9 @@ else
   [[ ${aliases[tree]:-} != 'eza --tree' ]] || unalias tree
 fi
 
+alias 'gfa!'='git fetch --all --tags --prune --jobs=10 --force'
+alias grsh='git reset --hard origin/$(git_current_branch)'
+alias grsm='git reset --mixed origin/$(git_current_branch)'
 alias gcf!="git commit --amend --no-edit"
 alias gll='git log --pretty="%C(Yellow)%h  %C(reset)%ad (%C(Green)%cr%C(reset))%x09 %C(Cyan)%an: %C(reset)%s"'
 alias gwho="git config --list | grep user"
@@ -59,3 +62,5 @@ alias dk='docker'
 alias dc='docker-compose'
 alias dp='docker pull'
 alias dcp='docker pull'
+
+alias ve='nvim ~/.config/ds/local.zsh'

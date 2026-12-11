@@ -9,7 +9,9 @@ in deployment, not in each search invocation.
 ## Preserve selection behavior
 
 The result is the union of normally visible paths and explicitly included
-ignored paths. Hidden entries remain eligible. `.git` stays excluded.
+ignored paths. Hidden entries remain eligible. `.git` stays excluded. Symlinks
+are followed (`--follow`) so symlinked `include_dirs` (such as shared worktree
+`.ai` links) and visible symlinked paths are traversed.
 
 A normal fd walk preserves ignore-file behavior. A second, unignored walk
 finds configured names beneath ignored parents. Removing that second walk
@@ -80,8 +82,9 @@ Absolute timings depend on checkout contents, filesystem caches, and host load.
 ## Validate future changes
 
 Run `mise run test:zsh`; [the fzf regression tests][tests] cover nested ignored
-entries, skip rules, metacharacters, wildcard boundaries, symlinked cwd and
-executables, duplicate removal, empty include lists, and fd failures.
+entries, skip rules, metacharacters, wildcard boundaries, symlinked cwd,
+executables, and include dirs, duplicate removal, empty include lists, and fd
+failures.
 
 For performance changes, compare the committed helper with the candidate on
 real checkouts of different sizes. Use the same ds-managed tools, warm both

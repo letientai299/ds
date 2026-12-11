@@ -23,6 +23,12 @@ for file in "${files[@]}" "${omitted[@]}"; do
   mkdir -p "${file:h}"
   touch "$file"
 done
+mkdir -p "$work/external-ai/topic"
+touch "$work/external-ai/topic/plan.md"
+ln -s "$work/external-ai" ignored/.ai
+ln -s "$work/nonexistent" broken-link
+ln -s "$PWD" loop-link
+files+=(ignored/.ai/topic/plan.md)
 fail() { print -ru2 -- "fzf: $*"; exit 1; }
 files_helper="$work/helpers/tools/fzf-files"
 check_files() {
@@ -59,7 +65,7 @@ check_files
 actual=("${(@f)$("$work/helpers/tools/fzf-dirs")}")
 unique=("${(@u)actual}")
 (( $#actual == $#unique )) || fail 'duplicate directories'
-for directory in local/ nested/local/ nested/local/settings/ .ai/ nested/.dump/; do
+for directory in local/ nested/local/ nested/local/settings/ .ai/ nested/.dump/ ignored/.ai/ ignored/.ai/topic/; do
   (( ${actual[(Ie)$directory]} )) || fail "missing $directory"
 done
 for directory in ignored/ node_modules/local/ .env nested/.env; do

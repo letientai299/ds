@@ -12,7 +12,7 @@ escape_regex() {
 
 {
   # Bound CPU costs across large hosts.
-  finder=(fd --threads 4 --hidden --type "$kind" --exclude .git --strip-cwd-prefix)
+  finder=(fd --threads 4 --hidden --follow --type "$kind" --exclude .git --strip-cwd-prefix)
   patterns=()
   for directory in "${include_dirs[@]}"; do
     escape_regex "$directory"
